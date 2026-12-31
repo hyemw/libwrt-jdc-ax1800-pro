@@ -16,3 +16,10 @@ if [ -n "$DNSMASQ_INIT" ] && grep -q 'redirect to :\$dns_port' "$DNSMASQ_INIT"; 
 else
     echo ">>> WARNING: dnsmasq.init not found or pattern has changed, manual check required" >&2
 fi
+
+# --- Lin fork: add OpenClash package ---
+if [ ! -d package/luci-app-openclash ]; then
+    echo ">>> Cloning OpenClash"
+    git clone --depth 1 https://github.com/vernesong/OpenClash.git /tmp/OpenClash
+    cp -r /tmp/OpenClash/luci-app-openclash package/
+fi
